@@ -72,4 +72,13 @@ public class Employee {
 	public void setCity(String city) {
 		this.city = city;
 	}
+	@Override
+	public boolean equals(Object o)
+	{
+		if(o==this) return true;
+		if(!(o instanceof Employee)) return false;
+		Employee e=(Employee) o;
+		return this.name.equals(e.name) && this.age==e.age && this.city.equals(e.city) && this.department.equals(e.department) && this.gender.equals(e.gender) && this.salary==e.salary ;
+	}
+	
 }

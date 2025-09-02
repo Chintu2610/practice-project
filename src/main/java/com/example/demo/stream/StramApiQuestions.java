@@ -30,7 +30,7 @@ public class StramApiQuestions {
 		//str.chars().distinct().mapToObj(c->(char)c).forEach(System.out::print);
 		//findOccurence();
 		//findMultiplyOfFirstTwoNum();
-		convertListOfStringToMapOfStringAndItsLength();
+		printReverseOfAString();
 	}
 	public static void secondLargestWord()
 	{
@@ -44,35 +44,31 @@ public class StramApiQuestions {
 		int ans= Arrays.stream(str.split(" ")).map(x->x.length()).sorted(Comparator.reverseOrder()).skip(1).findFirst().get();
 		System.out.print(ans);
 		}
+	//find occurence of each word
 	public static void findOccurence()
 	{
 		String str="my my name name name is chintu";
-//		Map<String,Integer> count=new HashMap<>();
-//		Arrays.stream(str.split(" ")).forEach(x->count.put(x, count.getOrDefault(x, 0)+1));
-//		count.forEach((x,y)->{System.out.println(x+" "+y);});
-		
 		Map<String,Long> ans= Arrays.stream(str.split(" ")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
 		System.out.println(ans);
 	}
+	//find words containing 2 vowels
 	public static void findExactNoOfVowels()
 	{
-		//find words containing 2 vowels
 		String str="my my name name name is chintu";
 		Arrays.stream(str.split(" ")).filter(x->x.replaceAll("[^aeiouAEIOU]", "").length()==2).forEach(System.out::println);
 	}
 	public static void filterOddAndEvenNoFromStream()
 	{
-		//find words containing 2 vowels
 		List<Integer> temp=Arrays.asList(1,2,3,4,5,6,7,8);
-		Map<Boolean,List<Integer>> res= temp.stream().collect(Collectors.groupingBy(x->x%2==0,Collectors.toList()));
-		res.values().stream().forEach(System.out::println);
+		 temp.stream().collect(Collectors.groupingBy(x->x%2==0,Collectors.toList())).entrySet().forEach(System.out::println);;
+		
 	}
 	public static void findOccurenceOfEachCharacter()
 	{
-		//find words containing 2 vowels
 		String str="my my name name name is chintu";
-		Map<Character, Long> ans= str.chars().mapToObj(x->(char)x).collect(Collectors.groupingBy( x->x, Collectors.counting()));
-		System.out.println(ans);
+		//Map<Character, Long> ans= str.chars().mapToObj(x->(char)x).collect(Collectors.groupingBy( x->x, Collectors.counting()));
+		//System.out.println(ans);
+		Arrays.stream(str.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().forEach(System.out::println);;
 	}
 	public static void findTheSumOfUniqueElements()
 	{
@@ -85,31 +81,27 @@ public class StramApiQuestions {
 	}
 	public static void findFirstNonRepeatingCharacter()
 	{
-		//find words containing 2 vowels
 		String str=" hellohworld.";
 		String ch= Arrays.stream(str.split("")).filter(c->!c.equals(" ")).filter(c->str.indexOf(c)==str.lastIndexOf(c)).findFirst().get();
 		System.out.println(ch);
 	}
 	public static void findFirstRepeatingCharacter()
 	{
-		//find words containing 2 vowels
 		String str=" ellohworld.";
 		String ch= Arrays.stream(str.split("")).filter(c->!c.equals(" ")).filter(c->str.indexOf(c)!=str.lastIndexOf(c)).findFirst().get();
 		System.out.println(ch);
 	}
+	//group numberes like 10-20, 20-30 ...
 	public static void findRangeOfNumber()
 	{
 		Integer[] arr= {10,12,28,25,45,46,34,35};
-		
 		List<Integer> arr1=Arrays.stream(arr).collect(Collectors.toList());
-		
 		Map<Integer,List<Integer>> ans= arr1.stream().collect(Collectors.groupingBy((x->x/10*10),LinkedHashMap::new, Collectors.toList()));
-		
 		System.out.println(ans);
 	}
 	public static void findIntegerValues()
 	{
-		String[] str= {"chintu","123","3453","sf"};
+		String[] str= {"chintu","123","3453","sf","3"};
 		List<Integer> ans= Arrays.stream(str).filter(x->x.matches("[0-9]+")).map(Integer::valueOf).collect(Collectors.toList());
 		System.out.println(ans);
 	}
@@ -159,7 +151,7 @@ public class StramApiQuestions {
 	}
 	public static void ifDistinctReturnTrue1() {
 		int[] arr= {1,2,3,4,5,6};
-		Map<Integer, Long> ans= Arrays.stream(arr).boxed().collect(Collectors.groupingBy(x->x,Collectors.counting()));
+		Map<Integer, Long> ans= Arrays.stream(arr).boxed().collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
 		System.out.println(ans.values().stream().noneMatch(x->x>1));
 	}
 	public static void groupByMiddleChar() {
@@ -326,7 +318,7 @@ public class StramApiQuestions {
 		long ans= IntStream.range(0, str.length()-2).filter( x->str.substring(x,x+check.length()).equals(check)).count();
 		System.out.println(ans);
 	}
-	public static void findDepartmentWithMaximusStudent() {
+	public static void findDepartmentWithMaximumStudent() {
 		List<Student> std=Arrays.asList(new Student("chintu","IT"),new Student("pintu","IT"),new Student("durga","QA"));
 		Entry<String,Long> ans= std.stream().collect(Collectors.groupingBy(Student::getDepartment,TreeMap::new,Collectors.counting()))
 		 .entrySet().stream().max(Map.Entry.comparingByValue()).get();
@@ -349,6 +341,13 @@ public class StramApiQuestions {
 	{
 		List<String> str=List.of("chintu","raj","byamakesh");
 		Map<Object, Object> ans= str.stream().collect(Collectors.toMap(x->x, y->y.length()));
+		System.out.println(ans);
+	}
+	public static void printReverseOfAString()
+	{
+		String str="chintu";
+		StringBuilder sbr=new StringBuilder(str);
+		String ans=sbr.reverse().toString();
 		System.out.println(ans);
 	}
 }
